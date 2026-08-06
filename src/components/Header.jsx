@@ -1,0 +1,232 @@
+import React, { useState } from 'react';
+import { Search, ShoppingBag, Heart, User, Menu, X, ShieldCheck, Truck } from 'lucide-react';
+
+export default function Header({
+  activeTab,
+  setActiveTab,
+  cartCount,
+  wishlistCount,
+  onOpenCart,
+  onOpenSearch,
+  onOpenAccount
+}) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const categories = [
+    { name: "All Products", id: "All" },
+    { name: "Mens", id: "Mens" },
+    { name: "Womens", id: "Womens" },
+    { name: "Hoodies", id: "Hoodies" },
+    { name: "Hats", id: "Hats" },
+    { name: "Accessories", id: "Accessories" },
+    { name: "About Us", id: "About" },
+    { name: "Blog", id: "Blog" },
+    { name: "Contact", id: "Contact" }
+  ];
+
+  return (
+    <header className="sticky-header" style={{ position: 'sticky', top: 0, zIndex: 100 }}>
+      {/* Top Announcement Bar */}
+      <div style={{
+        background: 'linear-gradient(90deg, #18181d 0%, #27272a 50%, #18181d 100%)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        padding: '0.45rem 1rem',
+        fontSize: '0.78rem',
+        textAlign: 'center',
+        color: '#a1a1aa',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '1.5rem',
+        fontWeight: 500
+      }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#f4f1de' }}>
+          <Truck size={14} color="#e07a5f" /> Free Shipping over £75
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <ShieldCheck size={14} color="#81b29a" /> 100% Organic & Preshrunk
+        </span>
+        <span className="hide-mobile" style={{ color: '#d4a373' }}>
+          Use code <strong>WELCOME10</strong> for 10% OFF
+        </span>
+      </div>
+
+      {/* Main Navigation Bar */}
+      <nav className="glass-panel" style={{
+        padding: '1.1rem 1.5rem',
+        borderBottom: '1px solid var(--border-color)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between'
+      }}>
+        {/* Brand Logo */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+          <button
+            onClick={() => setActiveTab('All')}
+            style={{
+              fontSize: '1.5rem',
+              fontWeight: 800,
+              letterSpacing: '-0.03em',
+              color: 'var(--text-main)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem'
+            }}
+          >
+            PLAIN <span style={{ color: 'var(--accent)', fontWeight: 800 }}>OL</span> T
+          </button>
+
+          {/* Desktop Nav Links */}
+          <div className="hide-mobile" style={{ display: 'flex', gap: '1.25rem', marginLeft: '1rem' }}>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveTab(cat.id)}
+                style={{
+                  color: activeTab === cat.id ? 'var(--text-main)' : 'var(--text-muted)',
+                  fontSize: '0.9rem',
+                  fontWeight: activeTab === cat.id ? 600 : 400,
+                  borderBottom: activeTab === cat.id ? '2px solid var(--accent)' : '2px solid transparent',
+                  paddingBottom: '0.2rem',
+                  transition: 'var(--transition)'
+                }}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Action Icons */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          {/* Search Trigger */}
+          <button
+            onClick={onOpenSearch}
+            title="Search products"
+            style={{
+              color: 'var(--text-main)',
+              padding: '0.5rem',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transition: 'var(--transition)'
+            }}
+          >
+            <Search size={20} />
+          </button>
+
+          {/* Account Portal Trigger */}
+          <button
+            onClick={onOpenAccount}
+            title="User Account & Orders"
+            style={{
+              color: 'var(--text-main)',
+              padding: '0.5rem',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            <User size={20} />
+          </button>
+
+          {/* Wishlist Indicator */}
+          <button
+            onClick={onOpenAccount}
+            title="Wishlist"
+            style={{
+              position: 'relative',
+              color: 'var(--text-main)',
+              padding: '0.5rem',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center'
+            }}
+          >
+            <Heart size={20} />
+            {wishlistCount > 0 && (
+              <span style={{
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                background: 'var(--accent)',
+                color: '#fff',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                width: '18px',
+                height: '18px',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                {wishlistCount}
+              </span>
+            )}
+          </button>
+
+          {/* Shopping Cart Drawer Trigger */}
+          <button
+            onClick={onOpenCart}
+            className="btn-primary"
+            style={{ padding: '0.6rem 1.2rem', fontSize: '0.85rem' }}
+          >
+            <ShoppingBag size={18} />
+            <span>Bag</span>
+            <span style={{
+              background: 'rgba(0,0,0,0.2)',
+              padding: '0.1rem 0.45rem',
+              borderRadius: 'var(--radius-full)',
+              fontSize: '0.75rem',
+              fontWeight: 700
+            }}>
+              {cartCount}
+            </span>
+          </button>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            className="show-mobile-only"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            style={{ color: 'var(--text-main)', padding: '0.4rem' }}
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="glass-panel animate-fade-in" style={{
+          padding: '1.5rem',
+          borderBottom: '1px solid var(--border-color)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1rem',
+          background: 'var(--bg-card)'
+        }}>
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => {
+                setActiveTab(cat.id);
+                setMobileMenuOpen(false);
+              }}
+              style={{
+                textAlign: 'left',
+                color: activeTab === cat.id ? 'var(--accent)' : 'var(--text-main)',
+                fontSize: '1.1rem',
+                fontWeight: 600,
+                padding: '0.5rem 0'
+              }}
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
+      )}
+    </header>
+  );
+}
