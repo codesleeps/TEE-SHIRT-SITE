@@ -186,13 +186,24 @@ export default function Header({
             </span>
           </button>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle Button */}
           <button
             className="show-mobile-only"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            style={{ color: 'var(--text-main)', padding: '0.4rem' }}
+            style={{
+              color: 'var(--text-main)',
+              padding: '0.5rem',
+              borderRadius: 'var(--radius-sm)',
+              background: mobileMenuOpen ? 'rgba(255,255,255,0.1)' : 'var(--bg-card)',
+              border: '1px solid var(--border-color)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transition: 'var(--transition)'
+            }}
+            aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
@@ -200,13 +211,17 @@ export default function Header({
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
         <div className="glass-panel animate-fade-in" style={{
-          padding: '1.5rem',
-          borderBottom: '1px solid var(--border-color)',
+          padding: '1.25rem 1.5rem',
+          borderBottom: '1px solid var(--border-highlight)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
-          background: 'var(--bg-card)'
+          gap: '0.4rem',
+          background: 'rgba(18, 18, 22, 0.98)',
+          boxShadow: 'var(--shadow-lg)'
         }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>
+            Navigation & Categories
+          </div>
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -217,12 +232,19 @@ export default function Header({
               style={{
                 textAlign: 'left',
                 color: activeTab === cat.id ? 'var(--accent)' : 'var(--text-main)',
-                fontSize: '1.1rem',
-                fontWeight: 600,
-                padding: '0.5rem 0'
+                fontSize: '1.05rem',
+                fontWeight: activeTab === cat.id ? 700 : 500,
+                padding: '0.65rem 0.8rem',
+                borderRadius: 'var(--radius-md)',
+                background: activeTab === cat.id ? 'rgba(224, 122, 95, 0.12)' : 'transparent',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                transition: 'var(--transition)'
               }}
             >
-              {cat.name}
+              <span>{cat.name}</span>
+              {activeTab === cat.id && <span style={{ fontSize: '0.8rem', color: 'var(--accent)' }}>● Active</span>}
             </button>
           ))}
         </div>

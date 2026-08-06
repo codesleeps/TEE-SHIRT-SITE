@@ -177,3 +177,20 @@ button {
   padding: 1.5rem;
   animation: fadeIn 0.2s ease-out;
 }
+
+/* Responsive Utilities */
+@media (max-width: 900px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .show-mobile-only {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 901px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
