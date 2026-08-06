@@ -39,6 +39,72 @@ export default function App() {
   // Wishlist state
   const [wishlist, setWishlist] = useState(['tee-01']);
 
+  // Dynamic SEO Title & Schema.org JSON-LD Manager
+  useEffect(() => {
+    if (selectedProduct) {
+      document.title = `${selectedProduct.name} (£${selectedProduct.price}) | Plain OL T UK`;
+
+      // Inject / Update Product JSON-LD Structured Data
+      let scriptTag = document.getElementById('product-schema-jsonld');
+      if (!scriptTag) {
+        scriptTag = document.createElement('script');
+        scriptTag.id = 'product-schema-jsonld';
+        scriptTag.type = 'application/ld+json';
+        document.head.appendChild(scriptTag);
+      }
+
+      const productSchema = {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": selectedProduct.name,
+        "image": selectedProduct.images.map(img => `https://plainolt.com${img}`),
+        "description": selectedProduct.description,
+        "sku": selectedProduct.sku,
+        "gtin13": selectedProduct.gtin,
+        "brand": {
+          "@type": "Brand",
+          "name": "Plain OL T"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": `https://plainolt.com/#${selectedProduct.id}`,
+          "priceCurrency": "GBP",
+          "price": selectedProduct.price,
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": {
+            "@type": "Organization",
+            "name": "Plain OL T Apparel Co."
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": selectedProduct.rating,
+          "reviewCount": selectedProduct.reviewCount
+        }
+      };
+
+      scriptTag.text = JSON.stringify(productSchema);
+    } else {
+      // Remove product JSON-LD if modal closed
+      const scriptTag = document.getElementById('product-schema-jsonld');
+      if (scriptTag) scriptTag.remove();
+
+      // Category / View Title Manager
+      if (activeTab === 'All') {
+        document.title = "PLAIN OL T | Premium Organic Heavyweight T-Shirts & Streetwear UK";
+      } else if (activeTab === 'About') {
+        document.title = "Our Story & Sustainability Mission | Plain OL T UK";
+      } else if (activeTab === 'Blog') {
+        document.title = "Garment Care & Streetwear Style Journal | Plain OL T UK";
+      } else if (activeTab === 'Contact') {
+        document.title = "Contact Support & Studio | Plain OL T UK";
+      } else {
+        document.title = `${activeTab} Heavyweight Organic Collection | Plain OL T UK`;
+      }
+    }
+  }, [activeTab, selectedProduct]);
+
   // Show promo popup on initial load after 2 seconds
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /cart
+
+# Host
+Host: https://plainolt.com
+
+# Sitemap
+Sitemap: https://plainolt.com/sitemap.xml

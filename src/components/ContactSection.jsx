@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
 import { Mail, MessageSquare, Send, CheckCircle2, Instagram, Music2, Twitter, MapPin, Phone } from 'lucide-react';
+import { sanitizeInput } from '../utils/sanitize';
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', subject: 'Order Inquiry', message: '' });
+
+  const handleInputChange = (field, value) => {
+    setForm(prev => ({
+      ...prev,
+      [field]: sanitizeInput(value)
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -74,7 +82,7 @@ export default function ContactSection() {
                   required
                   placeholder="e.g. Alex Taylor"
                   value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  onChange={(e) => handleInputChange('name', e.target.value)}
                   style={{ width: '100%', background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                 />
               </div>
@@ -86,7 +94,7 @@ export default function ContactSection() {
                   required
                   placeholder="alex@example.com"
                   value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
                   style={{ width: '100%', background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                 />
               </div>
@@ -98,7 +106,7 @@ export default function ContactSection() {
                   rows={4}
                   placeholder="Tell us how we can help..."
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  onChange={(e) => handleInputChange('message', e.target.value)}
                   style={{ width: '100%', background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none', resize: 'vertical' }}
                 />
               </div>

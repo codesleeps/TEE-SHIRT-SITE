@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Lock, ShieldCheck, CheckCircle2, CreditCard, ArrowLeft, Truck, Package } from 'lucide-react';
+import { sanitizeInput } from '../utils/sanitize';
 
 export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onClearCart }) {
   if (!isOpen) return null;
@@ -18,6 +19,13 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
     expDate: '12/28',
     cvv: '•••'
   });
+
+  const handleInputChange = (field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: sanitizeInput(value)
+    }));
+  };
 
   const handleCompleteOrder = (e) => {
     e.preventDefault();
@@ -106,7 +114,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="Email address"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => handleInputChange('email', e.target.value)}
                     style={{ gridColumn: '1 / -1', background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                   <input
@@ -114,7 +122,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="First name"
                     value={formData.firstName}
-                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                    onChange={(e) => handleInputChange('firstName', e.target.value)}
                     style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                   <input
@@ -122,7 +130,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="Last name"
                     value={formData.lastName}
-                    onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                    onChange={(e) => handleInputChange('lastName', e.target.value)}
                     style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                   <input
@@ -130,7 +138,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="Street Address"
                     value={formData.address}
-                    onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                    onChange={(e) => handleInputChange('address', e.target.value)}
                     style={{ gridColumn: '1 / -1', background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                   <input
@@ -138,7 +146,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="City"
                     value={formData.city}
-                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                    onChange={(e) => handleInputChange('city', e.target.value)}
                     style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                   <input
@@ -146,7 +154,7 @@ export default function CheckoutModal({ isOpen, onClose, totals, cartItems, onCl
                     required
                     placeholder="Postal / ZIP Code"
                     value={formData.postalCode}
-                    onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
+                    onChange={(e) => handleInputChange('postalCode', e.target.value)}
                     style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', color: '#fff', padding: '0.7rem 1rem', borderRadius: 'var(--radius-md)', outline: 'none' }}
                   />
                 </div>

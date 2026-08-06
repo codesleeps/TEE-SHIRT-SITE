@@ -1,7 +1,10 @@
 export const PRODUCTS = [
   {
     id: "tee-01",
+    sku: "POLT-TEE-001",
+    gtin: "5060948201019",
     name: "Architectural Heavyweight Tee",
+    seoTitle: "Architectural Heavyweight 240 GSM Organic Tee | Plain OL T UK",
     category: "Mens",
     price: 48,
     originalPrice: 60,
@@ -43,13 +46,16 @@ export const PRODUCTS = [
       "Do not bleach or dry clean"
     ],
     reviews: [
-      { id: 1, author: "Marcus V.", rating: 5, date: "2 days ago", title: "Unbelievable quality", comment: "The weight of the fabric is insane. Feels like luxury streetwear costing $150+. Size down if you want a tailored fit." },
+      { id: 1, author: "Marcus V.", rating: 5, date: "2 days ago", title: "Unbelievable quality", comment: "The weight of the fabric is insane. Feels like luxury streetwear costing £150+. Size down if you want a tailored fit." },
       { id: 2, author: "Elena R.", rating: 5, date: "1 week ago", title: "Perfect oversized drop", comment: "Love the washed finish and structured collar. Doesn't bacon after washing!" }
     ]
   },
   {
     id: "tee-02",
+    sku: "POLT-TEE-002",
+    gtin: "5060948201026",
     name: "Reclaimed Typographic Tee",
+    seoTitle: "Reclaimed Typographic Organic Cotton Tee | Plain OL T UK",
     category: "Womens",
     price: 45,
     originalPrice: null,
@@ -91,7 +97,10 @@ export const PRODUCTS = [
   },
   {
     id: "hoodie-01",
+    sku: "POLT-HD-001",
+    gtin: "5060948201033",
     name: "Heavyweight French Terry Hoodie",
+    seoTitle: "Heavyweight 480 GSM French Terry Organic Hoodie | Plain OL T UK",
     category: "Hoodies",
     price: 95,
     originalPrice: 110,
@@ -134,7 +143,10 @@ export const PRODUCTS = [
   },
   {
     id: "hat-01",
+    sku: "POLT-HAT-001",
+    gtin: "5060948201040",
     name: "Vintage Washed Cotton Cap",
+    seoTitle: "Vintage Washed Embroidered Cotton Dad Cap | Plain OL T UK",
     category: "Hats",
     price: 32,
     originalPrice: null,
@@ -172,7 +184,10 @@ export const PRODUCTS = [
   },
   {
     id: "acc-01",
+    sku: "POLT-ACC-001",
+    gtin: "5060948201057",
     name: "Essentials Heavy Canvas Tote",
+    seoTitle: "Essentials 16oz Organic Canvas Tote Bag | Plain OL T UK",
     category: "Accessories",
     price: 28,
     originalPrice: 35,
