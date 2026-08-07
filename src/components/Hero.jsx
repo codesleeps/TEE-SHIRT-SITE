@@ -8,7 +8,7 @@ export default function Hero({ onShopNow, setActiveTab }) {
         <div className="hero-card">
           {/* Background Hero Banner Image */}
           <img
-            src="/images/hero_banner.png"
+            src="./images/hero_banner.png"
             alt="Plain OL T Apparel Collection"
             className="hero-bg-img"
           />
@@ -19,18 +19,14 @@ export default function Hero({ onShopNow, setActiveTab }) {
           {/* Hero Content Box */}
           <div className="hero-content">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span className="badge badge-accent" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+              <span className="badge badge-accent" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                 <Sparkles size={12} /> NEW SEASON DROP 2026
               </span>
             </div>
 
             <h1 className="hero-title">
-              HEAVYWEIGHT <br />
-              <span style={{
-                background: 'linear-gradient(90deg, #f4f1de 0%, #e07a5f 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
-              }}>ESSENTIALS.</span>
+              HEAVYWEIGHT <br className="hero-br-desktop" />
+              <span className="hero-title-accent">ESSENTIALS.</span>
             </h1>
 
             <p className="hero-description">
@@ -42,16 +38,14 @@ export default function Hero({ onShopNow, setActiveTab }) {
               <button
                 id="hero-shop-now-btn"
                 onClick={onShopNow}
-                className="btn-primary"
-                style={{ padding: '1rem 2rem', fontSize: '1rem' }}
+                className="btn-primary hero-btn"
               >
                 Shop Now <ArrowRight size={18} />
               </button>
 
               <button
                 onClick={() => setActiveTab('About')}
-                className="btn-secondary"
-                style={{ padding: '1rem 2rem', fontSize: '1rem' }}
+                className="btn-secondary hero-btn"
               >
                 Our Story & Mission
               </button>
@@ -59,13 +53,13 @@ export default function Hero({ onShopNow, setActiveTab }) {
 
             {/* Micro Feature Badges */}
             <div className="hero-badges-row">
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span className="hero-badge-item">
                 <Feather size={15} color="var(--accent-gold)" /> 240 GSM Organic Cotton
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span className="hero-badge-item">
                 <RefreshCw size={15} color="var(--success)" /> Pre-shrunk Fabric
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span className="hero-badge-item">
                 <ShieldCheck size={15} color="#60a5fa" /> 30-Day Easy Returns
               </span>
             </div>

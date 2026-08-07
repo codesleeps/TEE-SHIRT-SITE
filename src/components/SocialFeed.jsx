@@ -3,10 +3,10 @@ import { Instagram, Music2, Heart, MessageCircle } from 'lucide-react';
 
 export default function SocialFeed() {
   const posts = [
-    { id: 1, handle: "@marcus_streetwear", image: "/images/hero_banner.png", likes: "2.4k", comments: "184" },
-    { id: 2, handle: "@elena_fits", image: "/images/tee_black.png", likes: "1.9k", comments: "92" },
-    { id: 3, handle: "@sophie_minimal", image: "/images/tee_cream.png", likes: "3.1k", comments: "210" },
-    { id: 4, handle: "@julian_vibes", image: "/images/hoodie_olive.png", likes: "4.8k", comments: "340" }
+    { id: 1, handle: "@marcus_streetwear", image: "./images/hero_banner.png", likes: "2.4k", comments: "184" },
+    { id: 2, handle: "@elena_fits", image: "./images/tee_black.png", likes: "1.9k", comments: "92" },
+    { id: 3, handle: "@sophie_minimal", image: "./images/tee_cream.png", likes: "3.1k", comments: "210" },
+    { id: 4, handle: "@julian_vibes", image: "./images/hoodie_olive.png", likes: "4.8k", comments: "340" }
   ];
 
   return (

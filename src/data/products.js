@@ -13,9 +13,9 @@ export const PRODUCTS = [
     badge: "Best Seller",
     isNew: true,
     images: [
-      "/images/tee_black.png",
-      "/images/tee_cream.png",
-      "/images/hero_banner.png"
+      "./images/tee_black.png",
+      "./images/tee_cream.png",
+      "./images/hero_banner.png"
     ],
     colors: [
       { name: "Washed Charcoal", hex: "#2b2b2b", imageIndex: 0 },
@@ -64,8 +64,8 @@ export const PRODUCTS = [
     badge: "Eco Edition",
     isNew: true,
     images: [
-      "/images/tee_cream.png",
-      "/images/tee_black.png"
+      "./images/tee_cream.png",
+      "./images/tee_black.png"
     ],
     colors: [
       { name: "Raw Ecru", hex: "#ece8d9", imageIndex: 0 },
@@ -109,8 +109,8 @@ export const PRODUCTS = [
     badge: "Essential",
     isNew: false,
     images: [
-      "/images/hoodie_olive.png",
-      "/images/hero_banner.png"
+      "./images/hoodie_olive.png",
+      "./images/hero_banner.png"
     ],
     colors: [
       { name: "Sage Olive", hex: "#556b2f", imageIndex: 0 },
@@ -155,7 +155,7 @@ export const PRODUCTS = [
     badge: "Trending",
     isNew: false,
     images: [
-      "/images/hat_cap.png"
+      "./images/hat_cap.png"
     ],
     colors: [
       { name: "Washed Black", hex: "#2d2d2d", imageIndex: 0 },
@@ -196,7 +196,7 @@ export const PRODUCTS = [
     badge: "Gift Choice",
     isNew: true,
     images: [
-      "/images/tote_bag.png"
+      "./images/tote_bag.png"
     ],
     colors: [
       { name: "Natural Ecru", hex: "#e9e4d4", imageIndex: 0 }

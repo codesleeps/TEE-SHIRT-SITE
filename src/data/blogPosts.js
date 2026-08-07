@@ -7,7 +7,7 @@ export const BLOG_POSTS = [
     date: "August 2, 2026",
     author: "Founder & Lead Artisan",
     excerpt: "Discover why GSM weight, combed ring-spun fibers, and zero-shrinkage treatments define the longevity of a true luxury heavyweight tee.",
-    image: "/images/tee_black.png",
+    image: "./images/tee_black.png",
     content: `
       <p>Fast fashion has trained consumers to accept thin, translucent 140 GSM t-shirts that warp and bacon at the collar after two washes. At <strong>Plain OL T</strong>, we believe clothing should be built like architecture.</p>
       
@@ -31,7 +31,7 @@ export const BLOG_POSTS = [
     date: "July 28, 2026",
     author: "Editorial Team",
     excerpt: "From layered winter hooded looks to relaxed summer shorts pairings, master the art of proportional streetwear silhouette styling.",
-    image: "/images/hero_banner.png",
+    image: "./images/hero_banner.png",
     content: `
       <p>The boxy drop-shoulder silhouette is the foundation of modern streetwear. Here is how to style your heavyweight tees year-round:</p>
 
@@ -50,7 +50,7 @@ export const BLOG_POSTS = [
     date: "July 15, 2026",
     author: "Quality Director",
     excerpt: "Simple washing, drying, and folding techniques to maintain collar elasticity, prevent color fading, and stop fabric pilling.",
-    image: "/images/hoodie_olive.png",
+    image: "./images/hoodie_olive.png",
     content: `
       <p>Taking care of high-end cotton garments requires minimal effort when done right. Follow these golden rules:</p>
       

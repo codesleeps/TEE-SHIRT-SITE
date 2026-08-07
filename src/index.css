@@ -194,7 +194,7 @@ button {
   }
 }
 
-/* Hero Section Responsive Layout */
+/* Hero Section Responsive Layout & Text Sizing */
 .hero-wrapper {
   position: relative;
   overflow: hidden;
@@ -218,7 +218,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 25%;
   filter: brightness(0.55) contrast(1.1);
   transition: var(--transition);
 }
@@ -226,7 +226,7 @@ button {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10,10,12,0.94) 0%, rgba(10,10,12,0.7) 50%, rgba(10,10,12,0.2) 100%);
+  background: linear-gradient(90deg, rgba(10,10,12,0.95) 0%, rgba(10,10,12,0.72) 50%, rgba(10,10,12,0.25) 100%);
 }
 
 .hero-content {
@@ -237,20 +237,31 @@ button {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  width: 100%;
 }
 
 .hero-title {
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.06;
   color: #ffffff;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.hero-title-accent {
+  background: linear-gradient(90deg, #f4f1de 0%, #e07a5f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .hero-description {
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
   color: var(--text-muted);
   font-weight: 400;
   max-width: 520px;
+  line-height: 1.55;
 }
 
 .hero-actions {
@@ -258,72 +269,122 @@ button {
   gap: 1rem;
   flex-wrap: wrap;
   margin-top: 0.5rem;
+  width: 100%;
+}
+
+.hero-btn {
+  padding: 0.95rem 1.85rem;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  white-space: nowrap;
 }
 
 .hero-badges-row {
   display: flex;
   gap: 1.5rem;
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.82rem;
+  font-size: clamp(0.75rem, 2vw, 0.84rem);
   color: var(--text-muted);
   flex-wrap: wrap;
 }
 
-@media (max-width: 768px) {
+.hero-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+/* Tablet Breakpoint */
+@media (max-width: 900px) {
+  .hero-card {
+    min-height: 500px;
+  }
+  .hero-content {
+    padding: 2.5rem 2rem;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 640px) {
   .hero-wrapper {
-    padding: 1.5rem 0 1rem 0;
+    padding: 1rem 0 0.75rem 0;
   }
 
   .hero-card {
-    min-height: 460px;
+    min-height: 480px;
     align-items: flex-end;
   }
 
   .hero-bg-img {
-    object-position: center 15%;
-    filter: brightness(0.42) contrast(1.05);
+    object-position: center 10%;
+    filter: brightness(0.4) contrast(1.05);
   }
 
   .hero-overlay {
-    background: linear-gradient(180deg, rgba(10,10,12,0.25) 0%, rgba(10,10,12,0.75) 45%, rgba(10,10,12,0.96) 100%);
+    background: linear-gradient(180deg, rgba(10,10,12,0.2) 0%, rgba(10,10,12,0.75) 40%, rgba(10,10,12,0.96) 100%);
   }
 
   .hero-content {
-    padding: 1.75rem 1.25rem;
-    gap: 1rem;
-    max-width: 100%;
-    width: 100%;
+    padding: 1.5rem 1rem;
+    gap: 0.85rem;
   }
 
   .hero-title {
-    font-size: clamp(1.8rem, 7.5vw, 2.3rem);
-    line-height: 1.12;
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-br-desktop {
+    display: none;
   }
 
   .hero-description {
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .hero-actions {
     flex-direction: column;
     width: 100%;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
-  .hero-actions button {
+  .hero-btn {
     width: 100%;
     justify-content: center;
-    padding: 0.85rem 1.25rem !important;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
   }
 
   .hero-badges-row {
-    gap: 0.75rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    font-size: 0.76rem;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .hero-badge-item {
+    white-space: normal;
+  }
+}
+
+/* Small Mobile Screens (e.g. iPhone SE / 360px) */
+@media (max-width: 380px) {
+  .hero-card {
+    min-height: 440px;
+  }
+  .hero-content {
+    padding: 1.25rem 0.85rem;
+  }
+  .hero-title {
+    font-size: 1.55rem;
+  }
+  .hero-description {
+    font-size: 0.85rem;
   }
 }
 
