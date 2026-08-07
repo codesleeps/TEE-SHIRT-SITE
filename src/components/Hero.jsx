@@ -3,61 +3,28 @@ import { ArrowRight, Sparkles, ShieldCheck, RefreshCw, Feather } from 'lucide-re
 
 export default function Hero({ onShopNow, setActiveTab }) {
   return (
-    <div style={{ position: 'relative', overflow: 'hidden', padding: '3.5rem 0 2rem 0' }}>
+    <div className="hero-wrapper">
       <div className="container">
-        <div style={{
-          position: 'relative',
-          borderRadius: 'var(--radius-lg)',
-          overflow: 'hidden',
-          minHeight: '520px',
-          display: 'flex',
-          alignItems: 'center',
-          border: '1px solid var(--border-color)',
-          boxShadow: 'var(--shadow-lg)'
-        }}>
+        <div className="hero-card">
           {/* Background Hero Banner Image */}
           <img
             src="/images/hero_banner.png"
             alt="Plain OL T Apparel Collection"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              filter: 'brightness(0.55) contrast(1.1)'
-            }}
+            className="hero-bg-img"
           />
 
           {/* Gradient Overlay for Text Readability */}
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(90deg, rgba(10,10,12,0.92) 0%, rgba(10,10,12,0.65) 50%, rgba(10,10,12,0.2) 100%)'
-          }} />
+          <div className="hero-overlay" />
 
           {/* Hero Content Box */}
-          <div style={{
-            position: 'relative',
-            zIndex: 10,
-            maxWidth: '640px',
-            padding: '3.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1.25rem'
-          }}>
+          <div className="hero-content">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <span className="badge badge-accent" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                 <Sparkles size={12} /> NEW SEASON DROP 2026
               </span>
             </div>
 
-            <h1 style={{
-              fontSize: 'clamp(2.5rem, 5vw, 3.8rem)',
-              fontWeight: 800,
-              lineHeight: 1.08,
-              color: '#ffffff'
-            }}>
+            <h1 className="hero-title">
               HEAVYWEIGHT <br />
               <span style={{
                 background: 'linear-gradient(90deg, #f4f1de 0%, #e07a5f 100%)',
@@ -66,17 +33,12 @@ export default function Hero({ onShopNow, setActiveTab }) {
               }}>ESSENTIALS.</span>
             </h1>
 
-            <p style={{
-              fontSize: '1.1rem',
-              color: 'var(--text-muted)',
-              fontWeight: 400,
-              maxWidth: '520px'
-            }}>
+            <p className="hero-description">
               Engineered with 240 GSM organic ring-spun cotton. Uncompromising boxy fits, double-needle rib collars, and zero shrinkage guaranteed.
             </p>
 
             {/* Action Buttons */}
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+            <div className="hero-actions">
               <button
                 id="hero-shop-now-btn"
                 onClick={onShopNow}
@@ -96,16 +58,7 @@ export default function Hero({ onShopNow, setActiveTab }) {
             </div>
 
             {/* Micro Feature Badges */}
-            <div style={{
-              display: 'flex',
-              gap: '1.5rem',
-              marginTop: '1.5rem',
-              paddingTop: '1.5rem',
-              borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-              fontSize: '0.82rem',
-              color: 'var(--text-muted)',
-              flexWrap: 'wrap'
-            }}>
+            <div className="hero-badges-row">
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <Feather size={15} color="var(--accent-gold)" /> 240 GSM Organic Cotton
               </span>
