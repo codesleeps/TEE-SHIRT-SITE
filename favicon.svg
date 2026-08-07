@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="22" fill="#0a0a0c"/>
+  <rect x="2" y="2" width="96" height="96" rx="20" fill="none" stroke="#e07a5f" stroke-width="3" opacity="0.4"/>
+  <!-- Minimalist T-shirt icon -->
+  <path d="M 30,28 L 42,28 C 45,34 55,34 58,28 L 70,28 L 82,42 L 72,50 L 68,46 L 68,76 L 32,76 L 32,46 L 28,50 L 18,42 Z" fill="#e07a5f" />
+  <path d="M 42,28 C 45,34 55,34 58,28" fill="none" stroke="#0a0a0c" stroke-width="3.5" />
+</svg>
