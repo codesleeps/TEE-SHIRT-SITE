@@ -62,7 +62,7 @@ export default function Footer({ setActiveTab }) {
           {/* Brand Col */}
           <div style={{ gridColumn: 'span 2' }}>
             <h3 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.8rem' }}>
-              PLAIN <span style={{ color: 'var(--accent)' }}>OL</span> T
+              PLAIN <span style={{ color: 'var(--accent)' }}>OL</span> TS
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', maxWidth: '320px', lineHeight: 1.6 }}>
               Crafting architectural 240 GSM organic cotton streetwear apparel. Designed for permanence and zero-shrinkage.
@@ -111,7 +111,7 @@ export default function Footer({ setActiveTab }) {
           color: 'var(--text-subtle)'
         }}>
           <div>
-            © 2026 PLAIN OL T APPAREL CO. (WWW.PLAINOLT.COM). ALL RIGHTS RESERVED.
+            © 2026 PLAIN OL TS APPAREL CO. (WWW.PLAINOLTS.UK). ALL RIGHTS RESERVED.
           </div>
 
           {/* Payment Method Badges */}

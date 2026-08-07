@@ -73,7 +73,7 @@ export default function Header({
               gap: '0.4rem'
             }}
           >
-            PLAIN <span style={{ color: 'var(--accent)', fontWeight: 800 }}>OL</span> T
+            PLAIN <span style={{ color: 'var(--accent)', fontWeight: 800 }}>OL</span> TS
           </button>
 
           {/* Desktop Nav Links */}

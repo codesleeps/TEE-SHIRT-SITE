@@ -53,7 +53,7 @@ export default function PromoPopup({ isOpen, onClose }) {
             <span className="badge badge-accent" style={{ marginBottom: '0.6rem' }}>EXCLUSIVELY FOR NEW VISITORS</span>
             <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Get 15% Off Your First Order</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', marginBottom: '1.5rem' }}>
-              Subscribe to the Plain OL T journal for early access to new limited drops & instant 15% promo code.
+              Subscribe to the Plain OL Ts journal for early access to new limited drops & instant 15% promo code.
             </p>
 
             <form onSubmit={handleClaim} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>

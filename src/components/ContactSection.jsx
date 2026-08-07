@@ -37,7 +37,7 @@ export default function ContactSection() {
             </div>
             <div>
               <h4 style={{ fontSize: '1rem', fontWeight: 700 }}>Email Support</h4>
-              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>support@plainolt.com</p>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>support@plainolts.uk</p>
               <span style={{ fontSize: '0.75rem', color: 'var(--success)' }}>Replies within 2 hours</span>
             </div>
           </div>

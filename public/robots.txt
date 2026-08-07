@@ -1,10 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /checkout
-Disallow: /cart
+Disallow: /api/
 
-# Host
-Host: https://plainolt.com
+# Host & Sitemap specification
+Host: https://plainolts.uk
 
-# Sitemap
-Sitemap: https://plainolt.com/sitemap.xml
+# XML Sitemap Index
+Sitemap: https://plainolts.uk/sitemap.xml

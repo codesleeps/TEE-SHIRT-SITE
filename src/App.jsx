@@ -42,7 +42,7 @@ export default function App() {
   // Dynamic SEO Title & Schema.org JSON-LD Manager
   useEffect(() => {
     if (selectedProduct) {
-      document.title = `${selectedProduct.name} (£${selectedProduct.price}) | Plain OL T UK`;
+      document.title = `${selectedProduct.name} (£${selectedProduct.price}) | Plain OL Ts UK`;
 
       // Inject / Update Product JSON-LD Structured Data
       let scriptTag = document.getElementById('product-schema-jsonld');
@@ -57,24 +57,24 @@ export default function App() {
         "@context": "https://schema.org/",
         "@type": "Product",
         "name": selectedProduct.name,
-        "image": selectedProduct.images.map(img => `https://plainolt.com${img}`),
+        "image": selectedProduct.images.map(img => `https://plainolts.uk${img}`),
         "description": selectedProduct.description,
         "sku": selectedProduct.sku,
         "gtin13": selectedProduct.gtin,
         "brand": {
           "@type": "Brand",
-          "name": "Plain OL T"
+          "name": "Plain OL Ts"
         },
         "offers": {
           "@type": "Offer",
-          "url": `https://plainolt.com/#${selectedProduct.id}`,
+          "url": `https://plainolts.uk/#${selectedProduct.id}`,
           "priceCurrency": "GBP",
           "price": selectedProduct.price,
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
           "seller": {
             "@type": "Organization",
-            "name": "Plain OL T Apparel Co."
+            "name": "Plain OL Ts Apparel Co."
           }
         },
         "aggregateRating": {
@@ -92,15 +92,15 @@ export default function App() {
 
       // Category / View Title Manager
       if (activeTab === 'All') {
-        document.title = "PLAIN OL T | Premium Organic Heavyweight T-Shirts & Streetwear UK";
+        document.title = "PLAIN OL TS | Premium Organic Heavyweight T-Shirts & Streetwear UK";
       } else if (activeTab === 'About') {
-        document.title = "Our Story & Sustainability Mission | Plain OL T UK";
+        document.title = "Our Story & Sustainability Mission | Plain OL Ts UK";
       } else if (activeTab === 'Blog') {
-        document.title = "Garment Care & Streetwear Style Journal | Plain OL T UK";
+        document.title = "Garment Care & Streetwear Style Journal | Plain OL Ts UK";
       } else if (activeTab === 'Contact') {
-        document.title = "Contact Support & Studio | Plain OL T UK";
+        document.title = "Contact Support & Studio | Plain OL Ts UK";
       } else {
-        document.title = `${activeTab} Heavyweight Organic Collection | Plain OL T UK`;
+        document.title = `${activeTab} Heavyweight Organic Collection | Plain OL Ts UK`;
       }
     }
   }, [activeTab, selectedProduct]);

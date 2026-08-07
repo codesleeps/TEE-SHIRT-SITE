@@ -9,7 +9,7 @@ export default function Hero({ onShopNow, setActiveTab }) {
           {/* Background Hero Banner Image */}
           <img
             src="./images/hero_banner.png"
-            alt="Plain OL T Apparel Collection"
+            alt="Plain OL Ts Apparel Collection"
             className="hero-bg-img"
           />
 
