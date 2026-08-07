@@ -21,7 +21,8 @@
   - Stack action buttons and micro badges vertically on small screens (`max-width: 640px`) with full-width touch targets.
 
 ### 4. Cloudflare DNS & SSL/TLS Best Practices for GitHub Pages Custom Domains
-- **Proxy Status (Orange Cloud 🟧)**: Keep DNS records set to **Proxied (Orange Cloud 🟧)** when using Cloudflare with custom domains. Cloudflare provides instant Universal SSL certificate termination for visitors, preventing the temporary 15–30 minute Let's Encrypt "Connection is not private" browser warning during initial domain setup.
-- **SSL/TLS Encryption Mode**: Set Cloudflare SSL/TLS encryption mode to **Full (strict)** or **Full** to encrypt traffic between Cloudflare edge and origin servers.
+- **Proxy Status (Orange Cloud 🟧)**: Keep DNS records set to **Proxied (Orange Cloud 🟧)** when using Cloudflare with custom domains to ensure instant SSL certificate delivery for visitors.
+- **SSL/TLS Encryption Mode**: Always use **Flexible** mode when connecting Cloudflare to GitHub Pages origin unless GitHub Pages has explicitly finished issuing a verified custom domain certificate on its backend. Using Full or Full (strict) before GitHub issues its backend cert causes Cloudflare to throw **Error 526 (Invalid SSL Certificate)**.
 - **Always Use HTTPS**: Enable **Always Use HTTPS** and **Automatic HTTPS Rewrites** in Cloudflare (Edge Certificates) to automatically redirect all unencrypted `http://` traffic to `https://` and prevent "Not Secure" browser warnings.
+
 
