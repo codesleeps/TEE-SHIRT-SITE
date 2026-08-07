@@ -37,7 +37,8 @@ export default function Header({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '1.5rem',
+        gap: '0.75rem',
+        flexWrap: 'wrap',
         fontWeight: 500
       }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#f4f1de' }}>
@@ -52,8 +53,8 @@ export default function Header({
       </div>
 
       {/* Main Navigation Bar */}
-      <nav className="glass-panel" style={{
-        padding: '1.1rem 1.5rem',
+      <nav className="glass-panel main-nav-bar" style={{
+        padding: '0.9rem 1.25rem',
         borderBottom: '1px solid var(--border-color)',
         display: 'flex',
         alignItems: 'center',
@@ -64,13 +65,13 @@ export default function Header({
           <button
             onClick={() => setActiveTab('All')}
             style={{
-              fontSize: '1.5rem',
+              fontSize: '1.4rem',
               fontWeight: 800,
               letterSpacing: '-0.03em',
               color: 'var(--text-main)',
               display: 'flex',
               alignItems: 'center',
-              gap: '0.4rem'
+              gap: '0.3rem'
             }}
           >
             PLAIN <span style={{ color: 'var(--accent)', fontWeight: 800 }}>OL</span> TS
@@ -98,14 +99,14 @@ export default function Header({
         </div>
 
         {/* Action Icons */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           {/* Search Trigger */}
           <button
             onClick={onOpenSearch}
             title="Search products"
             style={{
               color: 'var(--text-main)',
-              padding: '0.5rem',
+              padding: '0.45rem',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -119,10 +120,11 @@ export default function Header({
           {/* Account Portal Trigger */}
           <button
             onClick={onOpenAccount}
+            className="hide-mobile"
             title="User Account & Orders"
             style={{
               color: 'var(--text-main)',
-              padding: '0.5rem',
+              padding: '0.45rem',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
@@ -135,11 +137,12 @@ export default function Header({
           {/* Wishlist Indicator */}
           <button
             onClick={onOpenAccount}
+            className="hide-mobile"
             title="Wishlist"
             style={{
               position: 'relative',
               color: 'var(--text-main)',
-              padding: '0.5rem',
+              padding: '0.45rem',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center'
@@ -170,11 +173,11 @@ export default function Header({
           {/* Shopping Cart Drawer Trigger */}
           <button
             onClick={onOpenCart}
-            className="btn-primary"
-            style={{ padding: '0.6rem 1.2rem', fontSize: '0.85rem' }}
+            className="btn-primary header-bag-btn"
+            style={{ padding: '0.55rem 0.9rem', fontSize: '0.85rem' }}
           >
             <ShoppingBag size={18} />
-            <span>Bag</span>
+            <span className="hide-mobile">Bag</span>
             <span style={{
               background: 'rgba(0,0,0,0.2)',
               padding: '0.1rem 0.45rem',
@@ -192,7 +195,7 @@ export default function Header({
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             style={{
               color: 'var(--text-main)',
-              padding: '0.5rem',
+              padding: '0.45rem',
               borderRadius: 'var(--radius-sm)',
               background: mobileMenuOpen ? 'rgba(255,255,255,0.1)' : 'var(--bg-card)',
               border: '1px solid var(--border-color)',
@@ -247,6 +250,22 @@ export default function Header({
               {activeTab === cat.id && <span style={{ fontSize: '0.8rem', color: 'var(--accent)' }}>● Active</span>}
             </button>
           ))}
+
+          {/* Quick Account & Wishlist Actions for Mobile Menu */}
+          <div style={{ borderTop: '1px solid var(--border-color)', marginTop: '0.75rem', paddingTop: '0.75rem', display: 'flex', gap: '0.75rem' }}>
+            <button
+              onClick={() => { setAccountOpen(true); setMobileMenuOpen(false); }}
+              style={{ flex: 1, padding: '0.65rem', background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', color: 'var(--text-main)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+            >
+              <User size={16} /> Account
+            </button>
+            <button
+              onClick={() => { setAccountOpen(true); setMobileMenuOpen(false); }}
+              style={{ flex: 1, padding: '0.65rem', background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', color: 'var(--text-main)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
+            >
+              <Heart size={16} color="var(--accent)" /> Wishlist ({wishlistCount})
+            </button>
+          </div>
         </div>
       )}
     </header>

@@ -372,20 +372,93 @@ button {
   }
 }
 
-/* Small Mobile Screens (e.g. iPhone SE / 360px) */
+/* Modal & Promo Popup Component Sizing */
+.promo-popup-card {
+  max-width: 480px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  padding: 2.5rem;
+  position: relative;
+  text-align: center;
+  border: 1px solid var(--border-highlight);
+  box-shadow: var(--shadow-lg);
+  box-sizing: border-box;
+}
+
+.promo-popup-title {
+  font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+  font-weight: 800;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+}
+
+.promo-popup-close-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.35rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  z-index: 10;
+}
+
+.promo-popup-close-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 1rem;
+  }
+
+  .promo-popup-card {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .main-nav-bar {
+    padding: 0.8rem 1rem !important;
+  }
+
+  .header-bag-btn {
+    padding: 0.5rem 0.65rem !important;
+  }
+}
+
 @media (max-width: 380px) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .promo-popup-card {
+    padding: 1.4rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
   .hero-card {
     min-height: 440px;
   }
+
   .hero-content {
     padding: 1.25rem 0.85rem;
   }
+
   .hero-title {
     font-size: 1.55rem;
   }
+
   .hero-description {
     font-size: 0.85rem;
   }
 }
+
 
 

@@ -17,20 +17,10 @@ export default function PromoPopup({ isOpen, onClose }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="glass-panel animate-fade-in"
+        className="glass-panel animate-fade-in promo-popup-card"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          maxWidth: '480px',
-          width: '100%',
-          borderRadius: 'var(--radius-lg)',
-          background: 'var(--bg-secondary)',
-          padding: '2.5rem',
-          position: 'relative',
-          textAlign: 'center',
-          border: '1px solid var(--border-highlight)'
-        }}
       >
-        <button onClick={onClose} style={{ position: 'absolute', top: '1rem', right: '1rem', color: 'var(--text-muted)' }}>
+        <button onClick={onClose} aria-label="Close promo popup" className="promo-popup-close-btn">
           <X size={20} />
         </button>
 
@@ -50,13 +40,13 @@ export default function PromoPopup({ isOpen, onClose }) {
               <Gift size={28} />
             </div>
 
-            <span className="badge badge-accent" style={{ marginBottom: '0.6rem' }}>EXCLUSIVELY FOR NEW VISITORS</span>
-            <h2 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Get 15% Off Your First Order</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', marginBottom: '1.5rem' }}>
+            <span className="badge badge-accent" style={{ marginBottom: '0.6rem', display: 'inline-block', maxWidth: '100%', whiteSpace: 'normal' }}>EXCLUSIVELY FOR NEW VISITORS</span>
+            <h2 className="promo-popup-title">Get 15% Off Your First Order</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', marginBottom: '1.5rem', overflowWrap: 'break-word' }}>
               Subscribe to the Plain OL Ts journal for early access to new limited drops & instant 15% promo code.
             </p>
 
-            <form onSubmit={handleClaim} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+            <form onSubmit={handleClaim} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', width: '100%' }}>
               <input
                 type="email"
                 required
@@ -71,11 +61,12 @@ export default function PromoPopup({ isOpen, onClose }) {
                   borderRadius: 'var(--radius-full)',
                   fontSize: '0.9rem',
                   outline: 'none',
-                  textAlign: 'center'
+                  textAlign: 'center',
+                  width: '100%'
                 }}
               />
 
-              <button type="submit" className="btn-primary" style={{ justifyContent: 'center', padding: '0.85rem' }}>
+              <button type="submit" className="btn-primary" style={{ justifyContent: 'center', padding: '0.85rem', width: '100%', whiteSpace: 'normal' }}>
                 Unlock 15% Discount <ArrowRight size={16} />
               </button>
             </form>
@@ -100,7 +91,7 @@ export default function PromoPopup({ isOpen, onClose }) {
               <Check size={28} />
             </div>
 
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 800 }}>Discount Code Unlocked!</h3>
+            <h3 style={{ fontSize: 'clamp(1.3rem, 5vw, 1.5rem)', fontWeight: 800 }}>Discount Code Unlocked!</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0.5rem 0 1.25rem 0' }}>
               Use coupon code below at checkout for 15% off:
             </p>
@@ -110,7 +101,7 @@ export default function PromoPopup({ isOpen, onClose }) {
               border: '1px dashed var(--accent)',
               borderRadius: 'var(--radius-md)',
               padding: '0.8rem',
-              fontSize: '1.4rem',
+              fontSize: 'clamp(1.1rem, 4vw, 1.4rem)',
               fontWeight: 800,
               color: 'var(--accent-cream)',
               letterSpacing: '0.1em'
